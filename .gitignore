@@ -1,8 +1,5 @@
-
-HELP.md
-target/
 .idea/
 *.iml
-.vscode/
-.DS_Store
 *.class
+target/
+.vscode/
