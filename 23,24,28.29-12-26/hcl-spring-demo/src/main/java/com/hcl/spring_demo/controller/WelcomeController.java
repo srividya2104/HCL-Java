@@ -6,13 +6,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class WelcomeController {
 
-    @GetMapping("/")
-    public String welcome() {
-        return "Welcome to Srividya Shopping Mall";
-    }
-
     @GetMapping("/welcome")
-    public String welcomeMessage() {
-        return "Welcome to Srividya Shopping Mall";
+    public String welcome() {
+        return "Welcome to Srividya shopping mall";
     }
 }

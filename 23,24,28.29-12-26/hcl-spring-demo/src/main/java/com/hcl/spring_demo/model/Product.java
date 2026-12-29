@@ -1,6 +1,14 @@
 package com.hcl.spring_demo.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 
 @Entity
 @Table(name = "items")
@@ -10,20 +18,23 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
+    @NotBlank(message = "Product name is required")
     private String name;
 
+    @Min(value = 0, message = "Quantity cannot be negative")
     @Column(name = "qty")
-    private int Qty;
+    private int qty;
 
+    @Positive(message = "Price must be greater than 0")
     private double price;
 
     public Product() {
     }
 
-    public Product(int id, String name, int Qty, double price) {
+    public Product(int id, String name, int qty, double price) {
         this.id = id;
         this.name = name;
-        this.Qty = Qty;
+        this.qty = qty;
         this.price = price;
     }
 
@@ -44,11 +55,11 @@ public class Product {
     }
 
     public int getQty() {
-        return Qty;
+        return qty;
     }
 
-    public void setQty(int Qty) {
-        this.Qty = Qty;
+    public void setQty(int qty) {
+        this.qty = qty;
     }
 
     public double getPrice() {
